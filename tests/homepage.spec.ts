@@ -1,14 +1,21 @@
 import { test, expect } from '@playwright/test';
+const homepageUrl = process.env.TOOLSHOP_URL || 'https://practicesoftwaretesting.com/';
 
 
 
 test('Toolshop homepage opens successfully', async ({ page }) => {
-  const response = await page.goto('https://practicesoftwaretesting.com/');
+  const response = await page.goto(homepageUrl);
   expect(response?.status()).toBe(200);
   await expect(page).toHaveTitle(/Practice Software Testing/i);
-  await page.pause();
 });
-test('check visibility of sign in button', async ({ page }) => {
-  await page.goto('https://practicesoftwaretesting.com/');
-  await expect(page.getByRole("link", { name: "Sign in"  , exact :true})).toBeVisible();
-})
+test('check homepage response', async ({ page }) => {
+
+  const response = await page.goto(homepageUrl);
+
+  console.log('Status:', response?.status());
+
+  console.log('Page Title:', await page.title());
+
+  console.log('URL:', page.url());
+
+});

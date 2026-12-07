@@ -17,7 +17,16 @@ jobs:
       run: npm ci
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
+    - name: Start Toolshop
+      run: |
+        git clone --depth 1 https://github.com/testsmith-io/practice-software-testing.git "$RUNNER_TEMP/toolshop"
+        cd "$RUNNER_TEMP/toolshop"
+        docker compose -f docker-compose.prod.yml up -d
+        curl --fail --retry 30 --retry-delay 2 --retry-connrefused http://localhost:4200/ -o /dev/null
+
     - name: Run Playwright tests
+      env:
+        TOOLSHOP_URL: http://localhost:4200
       run: npx playwright test tests/homepage.spec.ts --project=chromium
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
